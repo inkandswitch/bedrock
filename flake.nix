@@ -19,7 +19,7 @@
 
     # Pre-release Subduction for the staging droplet.  Repoint the ref (or
     # drop this input and use `subduction`) once the branch lands on main.
-    subduction-staging.url = "github:inkandswitch/subduction/keyline-take-2";
+    subduction-staging.url = "github:inkandswitch/subduction/main";
     subduction-staging.inputs.nixpkgs.follows = "nixpkgs";
 
     unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
