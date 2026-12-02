@@ -157,12 +157,27 @@
     programs.ssh.startAgent = true;
 
     services = {
+      # Post-quantum SSH. Key exchange is ML-KEM hybrid only (OpenSSH ≥ 9.9).
+      # Auth and host keys are ML-DSA hybrid (OpenSSH ≥ 10.6), with P-384 as
+      # a classical stopgap for clients that can't run 10.6 yet. Ed25519 and
+      # RSA are excluded following the Dec 2026 NSA PQC advisory, which
+      # implicates 256-bit elliptic curves. Drop P-384 once every client is
+      # on 10.6.
       openssh = {
         enable = true;
+
+        hostKeys = [
+          { type = "mldsa44-ed25519"; path = "/etc/ssh/ssh_host_mldsa44_ed25519_key"; }
+          { type = "ecdsa"; bits = 384; path = "/etc/ssh/ssh_host_ecdsa_p384_key"; }
+        ];
+
         settings = {
-          PermitRootLogin              = "no";
-          PasswordAuthentication       = false;
+          HostKeyAlgorithms            = "ssh-mldsa44-ed25519,ecdsa-sha2-nistp384";
           KbdInteractiveAuthentication = false;
+          KexAlgorithms                = [ "mlkem768x25519-sha256" ];
+          PasswordAuthentication       = false;
+          PermitRootLogin              = "no";
+          PubkeyAcceptedAlgorithms     = "ssh-mldsa44-ed25519,ecdsa-sha2-nistp384";
         };
       };
 
