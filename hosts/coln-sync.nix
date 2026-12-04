@@ -37,10 +37,9 @@
     # Coln-specific accounts, in addition to the shared base set.
     accounts.acc = {
       name  = "Alex Currie-Clark";
-      email = "acc@inkandswitch.com"; # TODO: confirm (only affects git author on-server)
+      email = "alex@currie-clark.co.uk";
       shell = pkgs.zsh;
       keys  = [
-        "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDgPxGjZ+HWwQEVDuyAGLgpUyT0omF69ATPg1d6/7x5346hcwPvXffUhtWb7rGGYANewflTK5178UuQ4iaWJKj9I4Hwr3ySO+s4kIzXLTQa1VLgI5Smm2VepVKGidmX3YiEjwKw4LyNQf1PK9+XO9hm1Xu6eTCQvDcK2tqdJ78Zlyv7yJ2k/O7ugQfXfi2Coxg9yIts5Mst7mzZffo3+pnGG36ZZM8SuWehAFqxDIgRlWFjbcV/DHLCDoebB6JIXtFaRNAMLzXeOs16WAsBdrNcvwCMfjf1jotpD863qQZ3N6C+ZKI/0nUsZgtr4YTeZDnm7qYj23MsfQdpv4NnniFt acurrieclark@Alexs-MacBook-Pro.local"
       ];
     };
   };
