@@ -10,6 +10,16 @@
     inherit (cfg) publicHostname accounts;
     system = pkgs.stdenv.hostPlatform.system;
 
+    # PQ-only TLS: hybrid ML-KEM key exchange, TLS 1.3 only. Clients that
+    # can't negotiate X25519MLKEM768 (pre-Go 1.24, pre-OpenSSL 3.5, older
+    # rustls) are refused rather than silently downgraded to classical ECDH.
+    caddyTlsPQ = ''
+      tls {
+        curves    x25519mlkem768
+        protocols tls1.3
+      }
+    '';
+
     # On-server command bundle.  Same UX as the dev-shell menu, but the
     # underlying scripts run locally (no SSH).  Added to
     # `environment.systemPackages` below so every account gets `menu`,
@@ -187,6 +197,14 @@
         enable = true;
         email  = cfg.acmeEmail;
 
+        # P-384 leaf keys: Caddy defaults to P-256, which the Dec 2026 NSA
+        # PQC advisory implicates. P-384 is the classical stopgap until the
+        # WebPKI offers PQ certificates (Let's Encrypt plans Merkle Tree
+        # Certificates for 2027).
+        globalConfig = ''
+          key_type p384
+        '';
+
         # `log` enables per-site access logs (JSON → stderr → journald →
         # Loki via the existing Alloy pipeline, 14-day retention). A
         # WebSocket connection logs one entry (at close) with
@@ -209,7 +227,7 @@
         # which on the subduction side manifests as the
         # "peer X disconnected: sender task stopped" cascade. The
         # 5-minute grace gives clients a chance to drain naturally.
-        virtualHosts.${publicHostname}.extraConfig = ''
+        virtualHosts.${publicHostname}.extraConfig = caddyTlsPQ + ''
           log {
             output stderr
             format json
@@ -222,7 +240,7 @@
 
         # Access logs double as the only audit trail for the (currently
         # unauthenticated) dashboard; see FIXME on Grafana auth upstream.
-        virtualHosts."dashboard.${publicHostname}".extraConfig = ''
+        virtualHosts."dashboard.${publicHostname}".extraConfig = caddyTlsPQ + ''
           log {
             output stderr
             format json

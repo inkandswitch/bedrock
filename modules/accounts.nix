@@ -43,6 +43,7 @@
       email = "jtfmumm@inkandswitch.com";
       shell = pkgs.bash;
       keys  = [
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBDZkkmnoLd74qLNu5lAxTSv1qGA/c79FdPUbm1Gd0izLuWD2y2KUCaq0lio4mvGMwC+OKEfOlyEKyk98X9G0ZUggdJZQAwIgZjS0RI081fs73VOwq9tW7RY8PLz16iANlg== jtfmumm@inkandswitch.com"
       ];
     };
 
