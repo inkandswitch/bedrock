@@ -52,6 +52,7 @@
       email = "pvh@inkandswitch.com";
       shell = pkgs.zsh;
       keys  = [
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBQeuGJBZkha7PB/BWZudQR8BJpBK4cDqyqDXnfvRfqTW+BWhxzRQnFGBxnoCSkx39I7M/18VwE3Q8w/JeW+9px41pkAMLCD23ASGNnnnlVBEdiOL2FVF4nEWzUrdZ+x+Q== pvh@inkandswitch.com"
       ];
     };
   };
