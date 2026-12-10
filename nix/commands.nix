@@ -28,6 +28,7 @@
   git           = "${pkgs.git}/bin/git";
   nix           = "${pkgs.nix}/bin/nix";
   nixos-rebuild = "${pkgs.nixos-rebuild}/bin/nixos-rebuild";
+  pinact        = "${pkgs.pinact}/bin/pinact";
   ripgrep       = "${pkgs.ripgrep}/bin/rg";
   ssh           = "${pkgs.openssh}/bin/ssh";
 
@@ -257,6 +258,11 @@
 
     "update:nixpkgs" = cmd "Update just the nixpkgs + unstable inputs"
       "nix flake update nixpkgs unstable";
+
+    # Dependabot keeps existing pins current; run this after adding a new
+    # action (or to upgrade everything now) so every `uses:` is SHA-pinned.
+    "update:actions" = cmd "Upgrade GitHub Actions to latest releases, pinned to commit SHAs"
+      "${pinact} run -u";
   };
 in
   deploy // disk // health // logs // service // shell // storage // update

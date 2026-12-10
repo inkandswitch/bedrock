@@ -47,6 +47,9 @@ Caddy terminates TLS via Let's Encrypt and reverse-proxies to Subduction and Gra
 | `modules/nix.nix`                    | Nix daemon settings (flakes, GC, trusted substituters)                                           |
 | `nix/commands.nix`                   | Laptop dev-shell menu (SSH wrappers; `BEDROCK_TARGET` picks the host)                            |
 | `nix/server-commands.nix`            | Same menu, installed on each server                                                              |
+| `.github/workflows/check.yml`        | CI: `nix flake check` (builds every host) on PRs and `main`                                      |
+| `.github/workflows/update-flake-lock.yml` | Weekly PR bumping nixpkgs & infra inputs (not `subduction*`, which are bumped by hand)      |
+| `.github/dependabot.yml`             | Monthly PR updating the SHA-pinned GitHub Actions                                                |
 
 ### Adding a host
 

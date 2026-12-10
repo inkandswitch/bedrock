@@ -1,0 +1,33 @@
+# Evaluate and build every host's system closure (`nix flake check`), so a
+# broken config is caught before anyone runs `nixos-rebuild`.
+#
+# Deploys stay manual: CI never holds an SSH key to the droplets.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  flake-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+
+      # Persist the Nix store between runs; Subduction is built from source,
+      # so cold runs are slow. Keyed on flake.lock: a lock bump starts fresh
+      # but restores the previous store as a base.
+      - uses: nix-community/cache-nix-action@135667ec418502fa5a3598af6fb9eb733888ce6a # v6.1.3
+        with:
+          primary-key: nix-check-${{ runner.os }}-${{ hashFiles('flake.lock') }}
+          restore-prefixes-first-match: nix-check-${{ runner.os }}-
+
+      - name: nix flake check
+        run: nix flake check --print-build-logs

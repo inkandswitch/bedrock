@@ -1,0 +1,36 @@
+# Weekly PR bumping nixpkgs and the other infrastructure inputs, so security
+# fixes (OpenSSH, Caddy, the kernel, …) reach the droplets without anyone
+# remembering to run `nix flake update`.
+#
+# `subduction` and `subduction-staging` are excluded: those are bumped
+# deliberately, per release, by hand.
+#
+# PRs opened with the default GITHUB_TOKEN don't trigger other workflows, so
+# `check` wouldn't run on them. Set a `FLAKE_LOCK_TOKEN` secret (a fine-grained
+# token with contents + pull-requests write) to fix that; until then, run
+# `check` on the PR manually from the Actions tab.
+name: update-flake-lock
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+
+      - uses: DeterminateSystems/update-flake-lock@main
+        with:
+          inputs: command-utils disko flake-utils home-manager nixpkgs unstable
+          pr-title: "Update flake.lock (infrastructure inputs)"
+          pr-labels: dependencies
+          token: ${{ secrets.FLAKE_LOCK_TOKEN || github.token }}

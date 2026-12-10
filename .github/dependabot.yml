@@ -1,0 +1,12 @@
+# Keep the SHA-pinned GitHub Actions in .github/workflows current. One grouped
+# PR a month, re-pinned to the new commits with version comments refreshed.
+# flake.lock is handled by .github/workflows/update-flake-lock.yml instead.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
