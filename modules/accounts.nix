@@ -10,9 +10,7 @@
       email = "brooklyn@inkandswitch.com";
       shell = pkgs.fish;
       keys  = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPUKVPRsoJEVWhHtz/2RhbVTZNvyNEm08KJK/3bOSdNc"
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOmJy3W56uqJjXGCHYOSJkLw+Ae/SgtF8B0qtjcDxtXp"
-      ];
+        "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAQ+bzC5KE2VogJR2Dka8cT+Hq27r3R3mHtBjKKI6nUkGI+V3EJ/D3ziGWbDOAEHnz3DchXUNz6DKnnE4i5WRzUQ7HV+3yQE0Lx/6l2uZO3tTrZf7TQBWYzp15zgr45JJvIJLRrZhGyVD+yYxpcIN7AC0Yfh+YAwd9mdzWByJnQnkXt9w93VEc0XvOlBW0+4aWlkSyX32d84DQko5iwvr9momJmgshzxodE61k+nx5Ut0bqGmUucI3lxgelJsk+dTUCntb17znHYyXpsxjex9LsrzcKvO5FwcStrevMQM6kAnDr7U2ULCEhMSbSDSp+f3ogM8Q85K1zgVQn8jkZMGhpaOCH5XIXUm4Z6me5NM3ehnTOoDlAoGzZ4HdCVsZApE/PdDXHzKYqKbBasM0zO/UaciYxxvDWt8FSy422cPPTllU53K/69XQn1GGhslibHfIeNZm1AYHwFAZon1+rgN/l/HhCT53FT5PmyvB8Kf5br2sDrm4DLwnXGlcIL/FpzsDAnS4QlaNB9DziEAg7GfXcyCCmlWuFI7x9/ggpDsn98j9ZimnMDsd6/tfXvx8mTcqaQMXDPsPufQN+WO9P88xQtDyYinnYmUE78AsCQa2bWhJhIdJDAQpflD0ardW0hlwWPucWZgU4KNdkGIj2KozMFOgUNjS4xqeHTOqZD/TtXbQcas5c/MqYUW8qqNUEhVw7U0z+8ym6XH+eNqrsgfPHSbqio0cCLauEslTzIestr+3cSjRsv6vcPWhna4gSQYIAjD8xsFlGJw00sXihLMSUVi2qndkB1yn78kLlw4qGj/R4EQg4rJmqiEwlw+Wuv7jHdMRqbgey/iCfZWtPKoc/3W3A2fzs513OSSKRIb10UXBSoa/0vS1QIhj3vnCkAjdQm+ut9++pI7ycvLIEH3ep589fFNTQq4I69CjcMicEmrZdVTb0l4/qh5WulhP20QScEeTomEOhih9zi7y2zLEvezcqzcRGEnN1SvDrELy4bGm0i4NBqlRxB1nD7HqY+2gymm9YKd/d/XTuh5R7Kf4Mn6KMM+r99rRHpjfHLNooX8Y46bd6DT9CppxEMTPDfERYEV+iLQqQoAGVioj055qI+cKs9aDu7A0sLUwdV+luKMQLK0qLkgGAnhdACHEvActC38KV03VSEsVr1KnjZaZICfO/MeLDotK/Fs2yxUEsQwite5q35L24WvTWSolwj7UNOkgXTmN8tGArxIa/dmRPPMX6BfGE3nYwLe1L4V6127zjQB1uxKK98Rht5kgCOC8dKbFk/vdgo0/b5I9nP+die4MDiIFOywjJWXVkN6ziGaLugGTdeD67lPebTkWYca02EBPP2K1T9KSSyENyW2PhEZOH4vw28mZbgyqi3Qr4Abyn2A5slS0+V6YozItTFoKKiAVQucm12CaRlBc/+iRxMZcCLlipO+dPQ8x+kQPHTVJdEpLL3vsP49tFpVuEja7TTHn5QapPyebINZA6S+FBUwamjmfjV6xS7WNSZJOB5iPUOJyzUppVRT0hTyOvvkKD3H3S1TFBEy9cG5PDBTA/Yq1aKqPNZSLpiP21Pe6077ZdTASTEnu2Pb5icScLy+lqqwQ1DYbcSMqYIOmH3GuVnTkmEynWLDez4DB8LCCqxMctslLu0IkcvSKN8aKdV5d/up1oPTv/bOhinw5WgNuj4+YvCKlhAz/1YNZeyc57Pkrr+UF1W2qvZsC64lmilWYorWZKrmfc2+Nl7Qs4H5tlv3tagA/3MUkGPzVkvULFQRXmeI50j9s4N1NJDiywHS0 brooklyn@inkandswitch.com"      ];
     };
 
     alexjg = {
@@ -20,9 +18,6 @@
       email = "alex@inkandswitch.com";
       shell = pkgs.zsh;
       keys  = [
-        "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDfnGYUnlU6SKm6VGZQRxUGA+p9PgjEmaUhSKQeKx+pgAq8F1yRrmJQ6hsCsHrGu0+Rk/r1wi6MImUej2vmit8jO5wjBcv17EJM9bCXQUvrElLtaH+815r/DOIfyEsSpuZxe5tQ+IoKnasBQUKCkvGwBrPotJmqsHS5xqhke4/uGSid/g2ZSsF2ScLlD2E20+8OsTKw6nE+pfs+uchXwoiMmhclcyWK9cEwA9GLpPcjikQwdQThmeIZZGvRX7WvuPLZMp/AeoxCB+Y3KjEYpBtVS+rsv48GUAq2V0+SG35C1HJ3gGnKA+13xSdIHtfzxjlQy+7QWtagzF/0LlEgxm6gqsyC0xyDLDqiDxVRR8Nj0+ZXNejRNFubwg3YD4jx/JTIJ4u3/XDMlAw7wJGg1t3cMy+uR3/+cacsn5Py2nRZYvIxtBpToMKU9JOwVi6vz4kt+OeanLWP05a08XAnBW+c10P8qeN09he5Vvn6KL7cMr9RsGXzp9BHYqfc82PhskE="
-        # alex-zephyrus
-        "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCpk50Fj8AnhhWB8y4tHHzUlDffwhxxeE6Ra81qbtXqJ1QSzam/eKn25usvRAWYijD7JzhJHBRSftCeF90dXBWMHjAWPaRYxn/J0vXYajuv3+7KV5g97Q5mTqVb6bRIW1gWprVF0+1I2aZaU1MG2sMf/jPd1+hN0JXC+vCvS8xYdxJFCQhWNzIhNX6q5G7gfLjYJ4598kQmCcmQ03OMVGfWx94DKr24fBF3eCLdw4Ub53iP/9ClzcxsmXNIJPbCaDAebmPS8uQSUkfhFVtcwBbllueW73y2kkMdFGhbFNmJXy2k4TReDZhIk6U113ehoiikjxOxDCNutdQODyPh04C48LG6+j4YGUPbkBPsjLyveWYWJw4tcGvREB0ZN+Cql6w7NXt8ZzfbEqK01pKBq7Bmhiq2DGNqE6A2PFmEyuvaOCyigP5jBgpB0K1N0h+T56IVFlDCGqLHcB5LaCiXMxKAAD26K6v+qc/G4/AxGozpd+BS3T6Bqm+pH1vWCdNEsz0="
       ];
     };
 
@@ -31,7 +26,6 @@
       email = "alexwarth@inkandswitch.com";
       shell = pkgs.zsh;
       keys  = [
-        "ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAQEA1o2gb/keuxDxuk4QlZKcxWMSbvWDYLENX+6vEGA/4T9Yg6eL2g7ovRKo25/rOZV6hgc5TMt//VMSgJcf6LXJngmr3KkXe+QNu3a1jimosVhFwjule2U5R5dKETGupQ2kopBaV3PWLFb+ZbvhgdlY8HeFaOvUAybxfvLOmFtj1ta5VT2ccXPXKndCjfw/eaICknNhevi36KObCdj7Eh/BhI5kN77t61cPbQW+J29UubC6eqToVIFIMG0oD913rUV+yASpAPDsYz4FsMU8ONx8vjwUTQhWLYli3aKniVyHC4HNOoJ/cDlYHJ0+RoHzpKiQueEiHtdd1e2/YVW+K8F4mw=="
       ];
     };
 
@@ -40,7 +34,6 @@
       email = "chee@inkandswitch.com";
       shell = pkgs.zsh;
       keys  = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHzdaK1G+GPAqG0GfinR6xMMTzmLX2DgFMDSnLE/vEmW yay@chee.party"
       ];
     };
 
@@ -49,7 +42,7 @@
       email = "jtfmumm@inkandswitch.com";
       shell = pkgs.bash;
       keys  = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGWVjwE2zAGZtqe95duKLtYsUsx9RaPVbn/i4QyQ/Y/b jtfmumm@gmail.com"
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBDZkkmnoLd74qLNu5lAxTSv1qGA/c79FdPUbm1Gd0izLuWD2y2KUCaq0lio4mvGMwC+OKEfOlyEKyk98X9G0ZUggdJZQAwIgZjS0RI081fs73VOwq9tW7RY8PLz16iANlg== jtfmumm@inkandswitch.com"
       ];
     };
 
@@ -58,7 +51,7 @@
       email = "pvh@inkandswitch.com";
       shell = pkgs.zsh;
       keys  = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIxWJimKcZjUM4cyuroZ2brFclTxpDsoxQ3NjK43eWbn"
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBQeuGJBZkha7PB/BWZudQR8BJpBK4cDqyqDXnfvRfqTW+BWhxzRQnFGBxnoCSkx39I7M/18VwE3Q8w/JeW+9px41pkAMLCD23ASGNnnnlVBEdiOL2FVF4nEWzUrdZ+x+Q== pvh@inkandswitch.com"
       ];
     };
   };
