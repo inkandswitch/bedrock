@@ -2,7 +2,7 @@
 #
 # DO droplets present a single virtio disk at /dev/vda.
 # This layout creates:
-#   - 512 MiB EFI system partition (for GRUB)
+#   - 1 MiB BIOS boot partition (for GRUB on GPT; DO droplets boot BIOS, not UEFI)
 #   - Remainder as ext4 root
 #
 # After provisioning with nixos-anywhere, the hardware-configuration.nix

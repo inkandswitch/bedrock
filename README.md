@@ -8,7 +8,7 @@ NixOS configuration for DigitalOcean droplets running a [Subduction](https://git
 | `bedrock-staging` | Staging (pre-release)  | `staging.subduction.sync.inkandswitch.com` | 4 vCPU, 8 GB RAM, 160 GB disk |
 | `coln-sync`       | Staging (Coln project) | `coln.sync.inkandswitch.com`               | 2 vCPU, 4 GB RAM, 80 GB disk  |
 
-Every host runs the identical software stack from `modules/`; the per-host file in `hosts/` only sets DNS, memory caps, and any extra accounts. The one exception is the Subduction build itself: `bedrock-staging` takes it from the `subduction-staging` flake input (currently the `keyline-take-2` branch) instead of `subduction`. Grafana lives at `dashboard.<public DNS>` on each.
+Every host runs the identical software stack from `modules/`; the per-host file in `hosts/` only sets DNS, memory caps, and any extra accounts. The one exception is the Subduction build itself: `bedrock-staging` takes it from the `subduction-staging` flake input (currently `main`) instead of `subduction`. Grafana lives at `dashboard.<public DNS>` on each.
 
 ## Architecture
 
