@@ -10,16 +10,6 @@
     inherit (cfg) publicHostname accounts;
     system = pkgs.stdenv.hostPlatform.system;
 
-    # PQ-only TLS: hybrid ML-KEM key exchange, TLS 1.3 only. Clients that
-    # can't negotiate X25519MLKEM768 (pre-Go 1.24, pre-OpenSSL 3.5, older
-    # rustls) are refused rather than silently downgraded to classical ECDH.
-    caddyTlsPQ = ''
-      tls {
-        curves    x25519mlkem768
-        protocols tls1.3
-      }
-    '';
-
     # On-server command bundle.  Same UX as the dev-shell menu, but the
     # underlying scripts run locally (no SSH).  Added to
     # `environment.systemPackages` below so every account gets `menu`,
@@ -187,7 +177,9 @@
           KexAlgorithms                = [ "mlkem768x25519-sha256" ];
           PasswordAuthentication       = false;
           PermitRootLogin              = "no";
-          PubkeyAcceptedAlgorithms     = "ssh-mldsa44-ed25519,ecdsa-sha2-nistp384";
+          # TEMPORARY: ssh-ed25519 is a break-glass fallback for expede while
+          # the ML-DSA login is tested. Remove along with the key in accounts.nix.
+          PubkeyAcceptedAlgorithms     = "ssh-mldsa44-ed25519,ecdsa-sha2-nistp384,ssh-ed25519";
         };
       };
 
@@ -227,7 +219,7 @@
         # which on the subduction side manifests as the
         # "peer X disconnected: sender task stopped" cascade. The
         # 5-minute grace gives clients a chance to drain naturally.
-        virtualHosts.${publicHostname}.extraConfig = caddyTlsPQ + ''
+        virtualHosts.${publicHostname}.extraConfig = ''
           log {
             output stderr
             format json
@@ -240,7 +232,7 @@
 
         # Access logs double as the only audit trail for the (currently
         # unauthenticated) dashboard; see FIXME on Grafana auth upstream.
-        virtualHosts."dashboard.${publicHostname}".extraConfig = caddyTlsPQ + ''
+        virtualHosts."dashboard.${publicHostname}".extraConfig = ''
           log {
             output stderr
             format json
