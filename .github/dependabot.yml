@@ -1,0 +1,12 @@
+# Keep SHA-pinned GitHub Actions current. Dependabot opens a PR per update,
+# re-pinned to the new commit with the version comment refreshed; the image
+# workflow builds and smoke-tests each one.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

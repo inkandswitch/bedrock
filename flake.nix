@@ -78,6 +78,13 @@
   in {
     nixosConfigurations = nixpkgs.lib.mapAttrs mkHost hosts;
 
+    # Container image of the Subduction server for non-Nix operators.
+    # `nix build .#subduction-image` → `result` is a `docker load`-able tarball.
+    packages.${targetSystem}.subduction-image = import ./nix/docker.nix {
+      pkgs = nixpkgs.legacyPackages.${targetSystem};
+      inherit subduction;
+    };
+
     # `nix flake check` builds every host's system closure.
     checks.${targetSystem} = nixpkgs.lib.mapAttrs
       (_: host: host.config.system.build.toplevel)
