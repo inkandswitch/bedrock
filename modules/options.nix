@@ -14,12 +14,19 @@ let
     };
   };
 
+  # Only key types sshd accepts (`PubkeyAcceptedAlgorithms` in common.nix):
+  # ML-DSA hybrid, or P-384 as a classical stopgap. Ed25519, RSA, and the
+  # pre-release `ssh-mldsa44-ed25519@openssh.com` name fail evaluation here
+  # rather than silently failing to log in.
+  sshKey = types.strMatching
+    "(ssh-mldsa44-ed25519|ecdsa-sha2-nistp384) [A-Za-z0-9+/]+=*( .*)?";
+
   account = types.submodule {
     options = {
-      name  = mkOption { type = types.str;           description = "Full name (GECOS + git author)."; };
-      email = mkOption { type = types.str;           description = "Git author email."; };
-      shell = mkOption { type = types.package;       description = "Login shell package (pkgs.fish, pkgs.zsh, pkgs.bash)."; };
-      keys  = mkOption { type = types.listOf types.str; description = "SSH public keys."; };
+      name  = mkOption { type = types.str;             description = "Full name (GECOS + git author)."; };
+      email = mkOption { type = types.str;             description = "Git author email."; };
+      shell = mkOption { type = types.package;         description = "Login shell package (pkgs.fish, pkgs.zsh, pkgs.bash)."; };
+      keys  = mkOption { type = types.listOf sshKey;   description = "SSH public keys (ssh-mldsa44-ed25519, or ecdsa-sha2-nistp384)."; };
     };
   };
 in {

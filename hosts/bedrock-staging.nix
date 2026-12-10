@@ -2,9 +2,9 @@
 #
 # DigitalOcean droplet: Basic, 4 vCPU, 8 GB RAM, 160 GB disk, x86_64.
 #
-# Runs Subduction from the `subduction-staging` flake input (currently the
-# `keyline-take-2` branch) rather than the `subduction` input the other
-# hosts share; see `hosts` in ../flake.nix.
+# Runs Subduction from the `subduction-staging` flake input (currently
+# `main`) rather than the `subduction` input the other hosts share; see
+# `hosts` in ../flake.nix.
 { ... }:
 {
   bedrock = {
