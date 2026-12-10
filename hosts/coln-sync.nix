@@ -40,6 +40,7 @@
       email = "alex@currie-clark.co.uk";
       shell = pkgs.zsh;
       keys  = [
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBN3DimstDHfwxStQsSE/M+p7G3O9Zo1tNMnL0QhcvEIlvENzvKkJjj9foMqVwS9R6FKI13VzBH+XKaZinuyolptz8YDAazfMuiZ3tKBWUyH/9jIRk5E91WR8bSZkQsC+4Q== alex@onsetsoftware.io"
       ];
     };
   };
