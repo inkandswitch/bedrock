@@ -177,9 +177,7 @@
           KexAlgorithms                = [ "mlkem768x25519-sha256" ];
           PasswordAuthentication       = false;
           PermitRootLogin              = "no";
-          # TEMPORARY: ssh-ed25519 is a break-glass fallback for expede while
-          # the ML-DSA login is tested. Remove along with the key in accounts.nix.
-          PubkeyAcceptedAlgorithms     = "ssh-mldsa44-ed25519,ecdsa-sha2-nistp384,ssh-ed25519";
+          PubkeyAcceptedAlgorithms     = "ssh-mldsa44-ed25519,ecdsa-sha2-nistp384";
         };
       };
 
