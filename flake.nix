@@ -17,9 +17,10 @@
     subduction.url = "github:inkandswitch/subduction";
     subduction.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Pre-release Subduction for the staging droplet.  Repoint the ref (or
-    # drop this input and use `subduction`) once the branch lands on main.
-    subduction-staging.url = "github:inkandswitch/subduction/main";
+    # Pre-release Subduction for the staging droplet: the Keyhive integration
+    # branch (keyhive#417).  Repoint the ref (or drop this input and use
+    # `subduction`) once the branch lands on main.
+    subduction-staging.url = "github:inkandswitch/subduction/kh-e2e";
     subduction-staging.inputs.nixpkgs.follows = "nixpkgs";
 
     unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
