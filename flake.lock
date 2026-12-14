@@ -380,16 +380,16 @@
         "wasm-bodge-src": "wasm-bodge-src_2"
       },
       "locked": {
-        "lastModified": 1796875480,
-        "narHash": "sha256-4sfWroxVK4CxpuXv6I69txjpZVGgtwx+EY/QTxSX70s=",
+        "lastModified": 1796968653,
+        "narHash": "sha256-8MO2okR6DKcGzCRRzY1ZfaOXxac88VqlRgJN3fS4gUY=",
         "owner": "inkandswitch",
         "repo": "subduction",
-        "rev": "2e764e171181f7db67821f89ec9f436c54c2df50",
+        "rev": "177594b5a277ea293a075b58ea5c6263691ef001",
         "type": "github"
       },
       "original": {
         "owner": "inkandswitch",
-        "ref": "main",
+        "ref": "kh-e2e",
         "repo": "subduction",
         "type": "github"
       }
