@@ -35,6 +35,7 @@
       email = "chee@inkandswitch.com";
       shell = pkgs.zsh;
       keys  = [
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBCBbABpwbM/WVY2b0W2If2OPtNrwY241g1TLA3zhLhHfjgulpemRsksMDUgABhnFC7zsKEqaz4y3SdoqNOHAn51oXponz9hdrxmtYhfDGWJ+w6ooc+OALkW0pELR/qDRlQ== chee@inkandswitch.com"
       ];
     };
 
