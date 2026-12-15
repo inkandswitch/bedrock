@@ -17,6 +17,12 @@
     subduction.url = "github:inkandswitch/subduction";
     subduction.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Production is pinned to subduction_cli 0.21.0, the last release bedrock
+    # ran before the kh-e2e upgrade broke client connections.  Unpin once a
+    # newer release is verified on bedrock-staging.
+    subduction-prod.url = "github:inkandswitch/subduction/fe481c35d9a79e2d6dca1ea4d68b2a0b35213fa2";
+    subduction-prod.inputs.nixpkgs.follows = "nixpkgs";
+
     # Pre-release Subduction for the staging droplet: the Keyhive integration
     # branch (keyhive#417).  Repoint the ref (or drop this input and use
     # `subduction`) once the branch lands on main.
@@ -34,6 +40,7 @@
     home-manager,
     nixpkgs,
     subduction,
+    subduction-prod,
     subduction-staging,
     unstable,
     ...
@@ -45,7 +52,7 @@
     # sets the `bedrock.*` options; `subduction` picks which Subduction flake
     # input supplies the NixOS module, binary, and on-server scripts.
     hosts = {
-      bedrock         = { module = ./hosts/bedrock.nix;         inherit subduction; };
+      bedrock         = { module = ./hosts/bedrock.nix;         subduction = subduction-prod; };
       bedrock-staging = { module = ./hosts/bedrock-staging.nix; subduction = subduction-staging; };
       coln-sync       = { module = ./hosts/coln-sync.nix;       inherit subduction; };
     };
