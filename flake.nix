@@ -18,10 +18,13 @@
     subduction.inputs.nixpkgs.follows = "nixpkgs";
 
     # Production is pinned to subduction_cli 0.21.0, the last release bedrock
-    # ran before the kh-e2e upgrade broke client connections.  Unpin once a
+    # ran before the kh-e2e upgrade broke client connections.  It builds
+    # against the nixos-26.05 nixpkgs it originally shipped with: 0.21's
+    # aws-lc-sys does not build with nixos-26.11.  Drop both pins once a
     # newer release is verified on bedrock-staging.
     subduction-prod.url = "github:inkandswitch/subduction/fe481c35d9a79e2d6dca1ea4d68b2a0b35213fa2";
-    subduction-prod.inputs.nixpkgs.follows = "nixpkgs";
+    subduction-prod.inputs.nixpkgs.follows = "subduction-prod-nixpkgs";
+    subduction-prod-nixpkgs.url = "github:NixOS/nixpkgs/08d3a97586f6b6343b3b5e799980773629432610";
 
     # Pre-release Subduction for the staging droplet: the Keyhive integration
     # branch (keyhive#417).  Repoint the ref (or drop this input and use
