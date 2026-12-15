@@ -1,10 +1,6 @@
 # bedrock — production Subduction sync server.
 #
 # DigitalOcean droplet: 16 GB RAM, x86_64.
-#
-# Runs Subduction from the `subduction-staging` flake input (the `kh-e2e`
-# Keyhive integration branch), same as bedrock-staging; see `hosts` in
-# ../flake.nix.
 { ... }:
 {
   bedrock = {
