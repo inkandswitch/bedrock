@@ -503,11 +503,11 @@
         "wasm-bodge-src": "wasm-bodge-src_3"
       },
       "locked": {
-        "lastModified": 1797485349,
-        "narHash": "sha256-hUeDtr75kc3jtX1/tDIx/IOlYOjORBfTKzSA3vlLNwE=",
+        "lastModified": 1797489219,
+        "narHash": "sha256-RpptLzH8tXFPoWKC0B2BgjECecZJ2F8MsxQMFZFGfyg=",
         "owner": "inkandswitch",
         "repo": "subduction",
-        "rev": "818ecbd45bdbb42e5c350edb1fe161dea29fc0c6",
+        "rev": "739178b729c181169c7e7dee46823bd932ca081b",
         "type": "github"
       },
       "original": {
